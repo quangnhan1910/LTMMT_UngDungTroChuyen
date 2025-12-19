@@ -1,0 +1,10 @@
+Gợi ý tính năng có thể thêm:
+Chat nhóm (Group chat)*
+Lịch sử tin nhắn (Load message history)*
+File transfer (Gửi file) *
+Emoji/Sticker*
+Typing indicator*
+Online/Offline status*
+Block/Unblock user*
+Search messages (ctrl F) *
+mã hoá tin nhắn*
