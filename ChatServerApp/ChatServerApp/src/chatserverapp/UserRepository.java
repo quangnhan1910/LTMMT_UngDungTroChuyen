@@ -14,28 +14,71 @@ public class UserRepository {
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
+            // Hash password bằng BCrypt trước khi lưu vào database
+            String hashedPassword = PasswordHash.hashPassword(password);
+
             ps.setString(1, username);
-            ps.setString(2, password); // demo: lưu plain (báo cáo ghi: có thể dùng hash)
+            ps.setString(2, hashedPassword); // Lưu password đã hash
             ps.executeUpdate();
             return true;
         } catch (Exception ex) {
             System.out.println("Register error: " + ex.getMessage());
+            ex.printStackTrace();
             return false;
         }
     }
 
     public static boolean checkLogin(String username, String password) {
-        String sql = "SELECT * FROM users WHERE username = ? AND password_hash = ?";
+        // Lấy password_hash từ database
+        String sql = "SELECT password_hash FROM users WHERE username = ?";
 
         try (Connection conn = DbConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setString(1, username);
-            ps.setString(2, password);
             ResultSet rs = ps.executeQuery();
-            return rs.next();
+            
+            if (!rs.next()) {
+                // User không tồn tại
+                System.out.println("Login: User '" + username + "' not found");
+                return false;
+            }
+            
+            String storedPasswordHash = rs.getString("password_hash");
+            System.out.println("Login: User '" + username + "', stored hash: " + 
+                (storedPasswordHash != null && storedPasswordHash.length() > 50 ? 
+                 storedPasswordHash.substring(0, 50) + "..." : storedPasswordHash));
+            
+            // Kiểm tra xem password_hash có phải là BCrypt hash không
+            if (storedPasswordHash != null && (storedPasswordHash.startsWith("$2a$") || 
+                                               storedPasswordHash.startsWith("$2b$") || 
+                                               storedPasswordHash.startsWith("$2y$"))) {
+                // Password đã được hash bằng BCrypt
+                System.out.println("Login: BCrypt hash detected for '" + username + "'");
+                boolean match = PasswordHash.checkPassword(password, storedPasswordHash);
+                if (match) {
+                    System.out.println("Login: Password match - Login SUCCESS");
+                } else {
+                    System.out.println("Login: Password mismatch - Login FAILED");
+                }
+                return match;
+            } else {
+                // Password là plain text hoặc format cũ (backward compatibility)
+                System.out.println("Login: Plain text or old format password for '" + username + "', stored: '" + storedPasswordHash + "', input: '" + password + "'");
+                boolean match = password.equals(storedPasswordHash);
+                System.out.println("Login: Password match: " + match);
+                
+                // Nếu đăng nhập thành công với plain text, tự động hash lại bằng BCrypt
+                if (match) {
+                    System.out.println("Login: Auto re-hashing password for '" + username + "' with BCrypt...");
+                    reHashPassword(username, password);
+                }
+                
+                return match;
+            }
         } catch (Exception ex) {
             System.out.println("Login error: " + ex.getMessage());
+            ex.printStackTrace();
             return false;
         }
     }
@@ -162,5 +205,53 @@ public class UserRepository {
             ex.printStackTrace();
         }
         return blockedUsernames;
+    }
+    
+    // Re-hash password bằng BCrypt (dùng khi password là plain text hoặc format cũ)
+    public static boolean reHashPassword(String username, String plainPassword) {
+        String sql = "UPDATE users SET password_hash = ? WHERE username = ?";
+        
+        try (Connection conn = DbConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            // Hash password bằng BCrypt
+            String hashedPassword = PasswordHash.hashPassword(plainPassword);
+            
+            ps.setString(1, hashedPassword);
+            ps.setString(2, username);
+            int rowsAffected = ps.executeUpdate();
+            
+            if (rowsAffected > 0) {
+                System.out.println("Re-hashed password for user '" + username + "' with BCrypt");
+                return true;
+            } else {
+                System.out.println("User '" + username + "' not found for re-hashing");
+                return false;
+            }
+        } catch (Exception ex) {
+            System.out.println("Re-hash password error: " + ex.getMessage());
+            ex.printStackTrace();
+            return false;
+        }
+    }
+    
+    // Method helper để reset password về plain text (dùng khi cần migrate)
+    // CHỈ DÙNG TRONG TRƯỜNG HỢP ĐẶC BIỆT - KHÔNG AN TOÀN
+    public static boolean resetPasswordToPlainText(String username, String plainPassword) {
+        String sql = "UPDATE users SET password_hash = ? WHERE username = ?";
+        
+        try (Connection conn = DbConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            ps.setString(1, plainPassword); // Lưu plain text tạm thời
+            ps.setString(2, username);
+            int rowsAffected = ps.executeUpdate();
+            
+            return rowsAffected > 0;
+        } catch (Exception ex) {
+            System.out.println("Reset password error: " + ex.getMessage());
+            ex.printStackTrace();
+            return false;
+        }
     }
 }

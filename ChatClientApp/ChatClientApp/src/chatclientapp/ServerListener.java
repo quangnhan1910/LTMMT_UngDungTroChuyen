@@ -283,18 +283,22 @@ public class ServerListener extends Thread {
         Integer msgId = null;
         String timestamp = null;
         
+        System.out.println("====CLIENT LOG==== handleDm: fromUser='" + fromUser + "', content (BEFORE decrypt)='" + (content != null && content.length() > 100 ? content.substring(0, 100) + "..." : content) + "', parts.length=" + parts.length);
+        
         // Parse: "DM|fromUser|content|MSG_ID|msgId|TIMESTAMP|timeStr"
         int idx = 3;
         while (idx < parts.length - 1) {
             if ("MSG_ID".equals(parts[idx]) && idx + 1 < parts.length) {
                 try {
                     msgId = Integer.parseInt(parts[idx + 1]);
+                    System.out.println("====CLIENT LOG==== handleDm: parsed msgId=" + msgId);
                 } catch (NumberFormatException e) {
                     // Ignore
                 }
                 idx += 2;
             } else if ("TIMESTAMP".equals(parts[idx]) && idx + 1 < parts.length) {
                 timestamp = parts[idx + 1];
+                System.out.println("====CLIENT LOG==== handleDm: parsed timestamp='" + timestamp + "'");
                 idx += 2;
             } else {
                 idx++;
@@ -302,7 +306,9 @@ public class ServerListener extends Thread {
         }
 
         // Decrypt content nếu cần
+        String originalContent = content;
         content = chatClient.decryptContentIfNeeded(content);
+        System.out.println("====CLIENT LOG==== handleDm: content (AFTER decrypt)='" + (content != null && content.length() > 100 ? content.substring(0, 100) + "..." : content) + "'");
 
         if (chatFrame != null) {
             final String ts = timestamp;
@@ -311,7 +317,9 @@ public class ServerListener extends Thread {
             SwingUtilities.invokeLater(() -> {
                 // Ẩn typing indicator TRƯỚC khi append message (tránh race condition với layout)
                 chatFrame.showTypingIndicator(fromUser, false);
-                chatFrame.appendMessage(fromUser + ": " + decryptedContent, ts, mId);
+                String messageText = fromUser + ": " + decryptedContent;
+                System.out.println("====CLIENT LOG==== handleDm: calling appendMessage with text='" + (messageText.length() > 100 ? messageText.substring(0, 100) + "..." : messageText) + "'");
+                chatFrame.appendMessage(messageText, ts, mId);
             });
         }
     }
@@ -495,6 +503,11 @@ public class ServerListener extends Thread {
         if (parts.length < 3) return;
         String otherUser = parts[1];
         
+        // Trim username để đảm bảo nhất quán
+        if (otherUser != null) {
+            otherUser = otherUser.trim();
+        }
+        
         // Ghép lại toàn bộ phần message (từ parts[2] trở đi) thành 1 chuỗi
         StringBuilder fullHistory = new StringBuilder();
         for (int i = 2; i < parts.length; i++) {
@@ -506,11 +519,12 @@ public class ServerListener extends Thread {
         // Mỗi message bắt đầu bằng "username: " (có thể có FILE info theo sau)
         java.util.List<String> messages = parseHistoryMessages(fullHistory.toString());
 
-        System.out.println("====CLIENT LOG==== Parsed " + messages.size() + " messages from history");
+        System.out.println("====CLIENT LOG==== Parsed " + messages.size() + " messages from history for user: " + otherUser);
         
         if (chatFrame != null) {
+            final String trimmedOtherUser = otherUser;
             SwingUtilities.invokeLater(() ->
-                    chatFrame.loadChatHistory(otherUser, messages));
+                    chatFrame.loadChatHistory(trimmedOtherUser, messages));
         }
     }
     

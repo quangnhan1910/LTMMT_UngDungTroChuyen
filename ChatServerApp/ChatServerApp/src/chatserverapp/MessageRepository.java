@@ -25,6 +25,13 @@ public class MessageRepository {
              PreparedStatement ps = conn.prepareStatement(sql, 
                      java.sql.Statement.RETURN_GENERATED_KEYS)) {
 
+            System.out.println("====SERVER LOG==== saveDmMessage: fromUser='" + fromUser + "', toUser='" + toUser + "', content length=" + (content != null ? content.length() : 0) + ", content='" + (content != null && content.length() > 100 ? content.substring(0, 100) + "..." : content) + "'");
+            
+            // Đảm bảo auto-commit được bật (mặc định là true)
+            if (!conn.getAutoCommit()) {
+                conn.setAutoCommit(true);
+            }
+            
             ps.setString(1, content);
             if (fileId != null) {
                 ps.setInt(2, fileId);
@@ -33,15 +40,20 @@ public class MessageRepository {
             }
             ps.setString(3, fromUser);
             ps.setString(4, toUser);
-            ps.executeUpdate();
+            int rowsAffected = ps.executeUpdate();
+            System.out.println("====SERVER LOG==== saveDmMessage: executeUpdate returned " + rowsAffected + " rows affected");
             
             // Lấy msg_id vừa insert
             ResultSet rs = ps.getGeneratedKeys();
             if (rs.next()) {
-                return rs.getInt(1);
+                int msgId = rs.getInt(1);
+                System.out.println("====SERVER LOG==== saveDmMessage: Successfully saved message with msgId=" + msgId);
+                return msgId;
+            } else {
+                System.out.println("====SERVER LOG==== saveDmMessage: WARNING - No generated key returned!");
             }
         } catch (Exception ex) {
-            System.out.println("Lưu tin nhắn lỗi: " + ex.getMessage());
+            System.out.println("====SERVER LOG==== Lưu tin nhắn lỗi: " + ex.getMessage());
             ex.printStackTrace();
         }
         return -1; // Trả về -1 nếu lỗi
@@ -50,6 +62,17 @@ public class MessageRepository {
     // Load lịch sử chat giữa 2 user
     public static List<String> loadChatHistory(String user1, String user2) {
         List<String> messages = new ArrayList<>();
+        
+        // Trim usernames để đảm bảo so sánh chính xác
+        if (user1 != null) {
+            user1 = user1.trim();
+        }
+        if (user2 != null) {
+            user2 = user2.trim();
+        }
+        
+        System.out.println("====SERVER LOG==== MessageRepository.loadChatHistory: user1='" + user1 + "', user2='" + user2 + "'");
+        
         String sql = """
                 SELECT 
                     dm.msg_id,
@@ -65,10 +88,10 @@ public class MessageRepository {
                 JOIN users u_from ON dm.from_user_id = u_from.user_id
                 JOIN users u_to ON dm.to_user_id = u_to.user_id
                 LEFT JOIN files f ON dm.file_id = f.file_id
-                WHERE ((u_from.username = ? AND u_to.username = ?)
-                   OR (u_from.username = ? AND u_to.username = ?))
+                WHERE ((TRIM(u_from.username) = ? AND TRIM(u_to.username) = ?)
+                   OR (TRIM(u_from.username) = ? AND TRIM(u_to.username) = ?))
                 AND (dm.is_deleted IS NULL OR dm.is_deleted = FALSE)
-                ORDER BY dm.sent_at ASC
+                ORDER BY dm.sent_at ASC, dm.msg_id ASC
                 LIMIT 100
                 """;
 
@@ -81,7 +104,9 @@ public class MessageRepository {
             ps.setString(4, user1);
 
             ResultSet rs = ps.executeQuery();
+            int count = 0;
             while (rs.next()) {
+                count++;
                 int msgId = rs.getInt("msg_id");
                 String fromUser = rs.getString("from_user");
                 if (fromUser != null) {
@@ -89,6 +114,8 @@ public class MessageRepository {
                 }
                 String content = rs.getString("content");
                 java.sql.Timestamp sentAt = rs.getTimestamp("sent_at");
+                System.out.println("====SERVER LOG==== loadChatHistory: [" + count + "] msgId=" + msgId + ", fromUser='" + fromUser + "', sentAt=" + sentAt + ", content length=" + (content != null ? content.length() : 0) + ", content='" + (content != null && content.length() > 100 ? content.substring(0, 100) + "..." : content) + "'");
+                
                 Integer fileId = rs.getObject("file_id", Integer.class);
                 
                 // Format timestamp ngắn gọn
@@ -108,10 +135,12 @@ public class MessageRepository {
                     messages.add(fromUser + ": " + content + "|MSG_ID|" + msgId + "|TIMESTAMP|" + timeStr);
                 }
             }
+            System.out.println("====SERVER LOG==== MessageRepository.loadChatHistory: Loaded " + count + " messages total");
         } catch (Exception ex) {
-            System.out.println("Load chat history error: " + ex.getMessage());
+            System.out.println("====SERVER LOG==== Load chat history error: " + ex.getMessage());
             ex.printStackTrace();
         }
+        System.out.println("====SERVER LOG==== MessageRepository.loadChatHistory: Returning " + messages.size() + " messages");
         return messages;
     }
     

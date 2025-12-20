@@ -43,6 +43,10 @@ public class FrmChat extends JFrame {
     private JButton btnCreateGroup; // Button "Tạo nhóm"
     private JButton btnEncryption; // Button bật/tắt mã hóa
     
+    // Request tracking để tránh race condition khi load history
+    private long historyRequestCounter = 0; // Counter để track history request
+    private long currentHistoryRequestId = -1; // ID của history request hiện tại
+    
     // Search components
     private JPanel pnlSearchBar; // Panel chứa search bar
     private JTextField txtSearch;
@@ -197,6 +201,18 @@ public class FrmChat extends JFrame {
                             Integer groupId = groupNameToIdMap.get(groupName);
                             
                             if (groupId != null) {
+                                // Clear messages NGAY LẬP TỨC khi chuyển chat
+                                clearMessages();
+                                filePathToBubble.clear();
+                                lastDisplayedTimestamp = null;
+                                lastDisplayedTimestampMillis = null;
+                                typingIndicatorLabel = null;
+                                typingIndicatorWrapper = null;
+                                
+                                // Tăng request counter và lưu ID
+                                historyRequestCounter++;
+                                currentHistoryRequestId = historyRequestCounter;
+                                
                                 currentSelectedGroupId = groupId;
                                 currentSelectedUser = null;
                                 isGroupChat = true;
@@ -224,6 +240,18 @@ public class FrmChat extends JFrame {
                         } else {
                             // Là user (DM)
                             String username = extractUsername(selected);
+                            
+                            // Clear messages NGAY LẬP TỨC khi chuyển chat
+                            clearMessages();
+                            filePathToBubble.clear();
+                            lastDisplayedTimestamp = null;
+                            lastDisplayedTimestampMillis = null;
+                            typingIndicatorLabel = null;
+                            typingIndicatorWrapper = null;
+                            
+                            // Tăng request counter và lưu ID
+                            historyRequestCounter++;
+                            currentHistoryRequestId = historyRequestCounter;
                             
                             currentSelectedUser = username;
                             currentSelectedGroupId = null;
@@ -901,9 +929,16 @@ public class FrmChat extends JFrame {
 
     // Load lịch sử chat
     public void loadChatHistory(String otherUser, List<String> messages) {
-        // Chỉ load nếu đang chọn đúng user này
-        if (otherUser.equals(currentSelectedUser)) {
-            clearMessages(); // Clear trước
+        // Chỉ load nếu:
+        // 1. Đang chọn đúng user này
+        // 2. Không phải group chat (đang ở chế độ DM)
+        // 3. Request này là request mới nhất (tránh race condition khi chuyển nhanh)
+        // 4. currentSelectedGroupId phải null (đảm bảo không đang chat với group)
+        if (otherUser != null && otherUser.equals(currentSelectedUser) && 
+            !isGroupChat && currentSelectedGroupId == null &&
+            currentHistoryRequestId == historyRequestCounter) {
+            // Messages đã được clear khi chuyển chat, không cần clear lại
+            // Nhưng vẫn reset các state khác
             filePathToBubble.clear(); // Clear mapping
             lastDisplayedTimestamp = null; // Reset timestamp
             lastDisplayedTimestampMillis = null; // Reset timestamp milliseconds
@@ -3034,9 +3069,16 @@ public class FrmChat extends JFrame {
     
     // Load group history
     public void loadGroupHistory(int groupId, List<String> messages) {
-        // Chỉ load nếu đang chọn đúng group này
-        if (currentSelectedGroupId != null && currentSelectedGroupId.equals(groupId)) {
-            clearMessages(); // Clear trước
+        // Chỉ load nếu:
+        // 1. Đang chọn đúng group này
+        // 2. Đang ở chế độ group chat (không phải DM)
+        // 3. Request này là request mới nhất (tránh race condition khi chuyển nhanh)
+        // 4. currentSelectedUser phải null (đảm bảo không đang chat với user)
+        if (currentSelectedGroupId != null && currentSelectedGroupId.equals(groupId) && 
+            isGroupChat && currentSelectedUser == null &&
+            currentHistoryRequestId == historyRequestCounter) {
+            // Messages đã được clear khi chuyển chat, không cần clear lại
+            // Nhưng vẫn reset các state khác
             filePathToBubble.clear(); // Clear mapping
             lastDisplayedTimestamp = null; // Reset timestamp
             lastDisplayedTimestampMillis = null; // Reset timestamp milliseconds
@@ -3148,8 +3190,10 @@ public class FrmChat extends JFrame {
         }
         // -----------------------------------------------
 
-        // Chỉ hiển thị nếu đang chat với group này
-        if (currentSelectedGroupId != null && currentSelectedGroupId.equals(groupId)) {
+        // Chỉ hiển thị nếu đang chat với group này VÀ đang ở chế độ group chat
+        // VÀ không đang chat với user (đảm bảo không bị trộn lẫn)
+        if (currentSelectedGroupId != null && currentSelectedGroupId.equals(groupId) && 
+            isGroupChat && currentSelectedUser == null) {
             // Hiển thị timestamp nếu cách nhau > 30 phút
             if (timestamp != null && shouldShowTimestamp(timestamp)) {
                 showTimestamp(timestamp);
@@ -3180,8 +3224,10 @@ public class FrmChat extends JFrame {
         }
         // ----------------------------------------------------
 
-        // Chỉ hiển thị nếu đang chat với group này
-        if (currentSelectedGroupId != null && currentSelectedGroupId.equals(groupId)) {
+        // Chỉ hiển thị nếu đang chat với group này VÀ đang ở chế độ group chat
+        // VÀ không đang chat với user (đảm bảo không bị trộn lẫn)
+        if (currentSelectedGroupId != null && currentSelectedGroupId.equals(groupId) && 
+            isGroupChat && currentSelectedUser == null) {
             // Hiển thị timestamp nếu cách nhau > 30 phút
             if (timestamp != null && shouldShowTimestamp(timestamp)) {
                 showTimestamp(timestamp);

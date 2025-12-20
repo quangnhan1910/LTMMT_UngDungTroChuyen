@@ -261,12 +261,16 @@ public class ClientHandler implements Runnable {
             return;
         }
 
+        System.out.println("====SERVER LOG==== handleSendDm: fromUser='" + currentUsername + "', toUser='" + toUser + "', content length=" + (content != null ? content.length() : 0) + ", content='" + (content != null && content.length() > 100 ? content.substring(0, 100) + "..." : content) + "'");
+        
         // Save message và lấy msgId
         int msgId = MessageRepository.saveDmMessage(currentUsername, toUser, content);
         
         // Lấy timestamp hiện tại và format
         java.sql.Timestamp sentAt = new java.sql.Timestamp(System.currentTimeMillis());
         String timeStr = formatShortTime(sentAt);
+        
+        System.out.println("====SERVER LOG==== handleSendDm: sending message, msgId=" + msgId + ", content length=" + (content != null ? content.length() : 0));
         
         // Gửi message với msgId
         server.sendPrivateMessage(currentUsername, toUser, content, timeStr, msgId);
@@ -288,7 +292,16 @@ public class ClientHandler implements Runnable {
         }
         String otherUser = parts[1];
         
-        List<String> history = MessageRepository.loadChatHistory(currentUsername, otherUser);
+        // Trim username để đảm bảo nhất quán
+        if (otherUser != null) {
+            otherUser = otherUser.trim();
+        }
+        String trimmedCurrentUser = currentUsername.trim();
+        
+        System.out.println("====SERVER LOG==== Loading history between: " + trimmedCurrentUser + " and " + otherUser);
+        List<String> history = MessageRepository.loadChatHistory(trimmedCurrentUser, otherUser);
+        System.out.println("====SERVER LOG==== Found " + history.size() + " messages in history");
+        
         StringBuilder sb = new StringBuilder("HISTORY|").append(otherUser);
         for (String msg : history) {
             sb.append("|").append(msg);
