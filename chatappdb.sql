@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Máy chủ: 127.0.0.1
--- Thời gian đã tạo: Th12 19, 2025 lúc 01:02 AM
+-- Thời gian đã tạo: Th12 20, 2025 lúc 09:57 AM
 -- Phiên bản máy phục vụ: 10.4.32-MariaDB
--- Phiên bản PHP: 8.2.12
+-- Phiên bản PHP: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -160,34 +160,69 @@ INSERT INTO `dm_messages` (`msg_id`, `from_user_id`, `to_user_id`, `content`, `s
 (132, 1, 2, 'Đã gửi file: dcar-limousine-19-cho-7.jpg', '2025-12-19 04:14:15', 11, 0, NULL, 0),
 (133, 1, 3, 'Đã gửi file: dcar-limousine-19-cho-7.jpg', '2025-12-19 04:14:24', 11, 0, NULL, 0),
 (134, 1, 2, 'ê', '2025-12-19 04:56:25', NULL, 0, NULL, 0),
-(135, 2, 1, 'xin chao', '2025-12-19 05:41:27', NULL, 0, NULL, 0),
-(136, 1, 2, 'hello', '2025-12-19 05:41:37', NULL, 0, NULL, 0),
-(137, 1, 2, 'oke', '2025-12-19 05:42:17', NULL, 0, NULL, 0),
-(138, 2, 1, 'hello', '2025-12-19 05:42:49', NULL, 0, NULL, 0),
-(139, 1, 2, 'e', '2025-12-19 06:13:54', NULL, 0, NULL, 0),
-(140, 2, 1, 'xin chao', '2025-12-19 06:14:01', NULL, 0, NULL, 0),
-(141, 2, 1, 'hello', '2025-12-19 06:14:18', NULL, 0, NULL, 0),
-(142, 1, 2, 'oke', '2025-12-19 06:14:35', NULL, 0, NULL, 0),
-(143, 1, 2, 'an com chua', '2025-12-19 06:14:59', NULL, 0, NULL, 0),
-(144, 1, 2, 'ENC:yiBOVbdXLEufrCaZ:tiXusWTVwNCn0thtbvN30TofCqn9Lkx0Eiz9yCEcIQV+ag==', '2025-12-19 06:17:38', NULL, 0, NULL, 0),
-(145, 1, 3, 'ENC:+S+NuJHJjnqpnVl8:7SDQgltXyyu8laKq2I4+vCce3ILJ', '2025-12-19 06:20:07', NULL, 0, NULL, 0),
-(146, 1, 3, 'ENC:+jKTkExKOb9h0aZ3:LfWMJaH77oq2Zrw20VuFe0V5lOvH0Q4=', '2025-12-19 06:21:41', NULL, 0, NULL, 0),
-(147, 1, 2, 'ENC:vXdYeg/xotfIdVeW:MqZQ+6MapgLpfWsqrCjDNN6CSuptQblCZzTyDlHy', '2025-12-19 06:32:36', NULL, 0, NULL, 0),
-(148, 1, 2, 'ENC:mq/+CYTlEGqB+zDA:XmbueXgN+AlxhZvDr0AZHvHTtSA=', '2025-12-19 06:33:45', NULL, 0, NULL, 0),
-(149, 1, 2, 'ENC:pXVZxK/4W2ek2lna:eg+lN1X1tudPRkMv0M4ZO3U7G074klo=', '2025-12-19 06:34:32', NULL, 0, NULL, 0),
-(150, 2, 3, 'ENC:sOlxQvoRpfMBCB5L:+8nihmNuA8w/Bj4nJIJcIOYBaNoXBmo=', '2025-12-19 06:44:59', NULL, 0, NULL, 0),
-(151, 3, 2, 'ENC:NJplYR9mh9f4aW9i:4bhSMZyqWWNXB9IaYr80GxvjVY+IF4+LwuiH', '2025-12-19 06:45:07', NULL, 0, NULL, 0),
-(152, 1, 2, 'ENC:v7nr6S40Icb7/i/G:2gZhkENApYrqlfo9Lgl/sd8=', '2025-12-19 06:53:53', NULL, 0, NULL, 0),
-(153, 1, 2, 'ENC:eiPI46VU2stUjhcU:wNdON+mdBElg1pH4lVvpNHVdfu+ejpFsZlzQ', '2025-12-19 06:54:10', NULL, 0, NULL, 0),
-(154, 1, 3, 'ENC:hsIFW4TaeKRFn5FZ:mvM727MF3Z1DLATKGGquKEtS', '2025-12-19 06:54:19', NULL, 0, NULL, 0),
-(155, 1, 3, 'Đã gửi file: Screenshot (7).png', '2025-12-19 06:54:43', 12, 0, NULL, 1),
-(156, 1, 2, 'Đã gửi file: Screenshot (7).png', '2025-12-19 06:55:16', 13, 0, NULL, 1),
-(157, 1, 2, 'Đã gửi file: Screenshot (4).png', '2025-12-19 06:55:42', 14, 0, NULL, 0),
-(158, 2, 3, 'ENC:3Rex47x683dfsKT+:x+WuBYebDltZi53ZBHQsRiI=', '2025-12-19 06:56:11', NULL, 0, NULL, 0),
-(159, 2, 1, 'ENC:9HChJdIKk10AQ9Pt:Cp2Wi/Z2SmsTgkOeKZmXJBan7A==', '2025-12-19 06:56:36', NULL, 0, NULL, 0),
-(160, 1, 3, 'ENC:6COFqq6GfvAJx4cW:hou1169OgjZ5A765U7xzQLtl', '2025-12-19 06:57:13', NULL, 0, NULL, 0),
-(161, 1, 3, 'Đã gửi file: Screenshot (5).png', '2025-12-19 06:57:24', 15, 0, NULL, 0),
-(162, 1, 2, 'bai lam oke do ba', '2025-12-19 07:00:53', NULL, 0, NULL, 0);
+(135, 1, 2, 'lô', '2025-12-19 18:19:20', NULL, 0, NULL, 0),
+(136, 1, 2, 'ENC:OaWOlGBU6ZGo94qY:4TWkaMg859DbWaD31xzlXef/', '2025-12-19 19:18:50', NULL, 0, NULL, 0),
+(137, 2, 1, 'ENC:bafq084M6wdvWDtq:ExQBw23eKNFavBVCULdniKU6', '2025-12-19 19:19:56', NULL, 0, NULL, 0),
+(138, 2, 1, 'Đã gửi file: dcar-limousine-19-cho-7.jpg', '2025-12-19 19:25:31', 12, 0, NULL, 0),
+(139, 1, 2, 'ENC:PH3AEfbRqzVRORVf:wtvl9RTBOq6JZvZivQ2h2FqT', '2025-12-19 19:28:17', NULL, 0, NULL, 0),
+(140, 1, 2, 'Đã gửi file: Ghe-ngoi-xe-limousine-19-cho-boc-bang-da.jpg', '2025-12-19 19:28:43', 13, 0, NULL, 0),
+(141, 1, 2, 'Đã gửi file: Screenshot 2025-11-14 205124.png', '2025-12-19 19:29:06', 14, 0, NULL, 0),
+(142, 1, 2, 'ENC:onupMHq+Fg5qwTGd:2dt8ijZwA0nMNSJZDbGhPNU=', '2025-12-19 19:29:13', NULL, 0, NULL, 0),
+(143, 1, 2, 'ENC:VnmAeC9Gi+5zZaID:hG/876Xr1TvSsXAGHp6e5u5Y', '2025-12-19 19:30:44', NULL, 0, NULL, 0),
+(144, 1, 2, 'ENC:1VMIUqIPGQQaXpfB:W0L5CLU+dI0nptdYEylYYDD7pw==', '2025-12-19 19:34:29', NULL, 0, NULL, 0),
+(145, 1, 2, 'ENC:z3eOTx6yNRnA27Ya:YaJQXAk3Stenh+fgouHK2zeH20U=', '2025-12-19 19:41:10', NULL, 0, NULL, 0),
+(146, 1, 2, 'ENC:6XvzJEPY2S6Mt1bj:itgY5/uDVOmZIXGC848JCSxqFtHSyMwm', '2025-12-19 19:42:35', NULL, 0, NULL, 0),
+(147, 1, 2, 'Đã gửi file: Plant App Chat.txt', '2025-12-19 19:44:26', 15, 0, NULL, 0),
+(148, 1, 2, 'ENC:EL3MbM6xG+H4nYOH:yvRVqW2tLr2HmxvxAX8lNwfNUWgScg==', '2025-12-19 19:51:41', NULL, 0, NULL, 0),
+(149, 1, 2, 'Đã gửi file: 963555-73a07361.jpg', '2025-12-19 19:52:00', 16, 0, NULL, 0),
+(150, 1, 2, 'ENC:FlTkqSzq3sLjogJp:9Ox4NhYZnaVqHeNrHM0FF5LzZKGu2WToSK79Bnx2jC6BY13GCE4pzkMlzzbhYEs7tK8Kt0cXDjrKR8dz8du2JFk=', '2025-12-19 20:03:15', 17, 0, NULL, 0),
+(151, 1, 2, 'ENC:DV1KIWJMZPwmOnRC:H8ZnhybfPFdeDjr/Un8Yw3/2eRUlvo32Cyn4dpAco8HP6nc7NgEMckJ26BBiBrHzfTZA8xTJ8Yh/tMg=', '2025-12-19 20:04:20', 18, 0, NULL, 0),
+(152, 1, 2, 'ê', '2025-12-19 20:04:48', NULL, 0, NULL, 0),
+(153, 1, 2, 'ENC:FEpphzjno9JFuaoW:nk3UyfpjNCaBAsz+q96QmJkmNysIO2UQ43707GwHt+QJovLe7l0xqrwYmrKhJ7WJC+3O/qCEdmGToQrS1vRRxt4=', '2025-12-19 20:14:18', 19, 0, NULL, 0),
+(154, 1, 2, 'Đã gửi file: Screenshot 2025-09-18 023339.png', '2025-12-19 20:14:51', 20, 0, NULL, 0),
+(155, 1, 2, 'ENC:0Jl7pfw4f15VQrl2:z7xPhuvBtAPuRSevL3i39sYkMCk=', '2025-12-19 20:16:48', NULL, 0, NULL, 0),
+(156, 3, 2, 'ENC:ZsdNh1TIL5G7S4dX:UrhXYER6c5V86rTnB5wfbGIJL5U=', '2025-12-19 20:16:57', NULL, 0, NULL, 0),
+(157, 1, 2, 'ENC:Mud5uSfA8Y4d+g8s:KCJESNbnlrmOCCOZtbjmjAFd', '2025-12-19 20:20:28', NULL, 0, NULL, 0),
+(158, 3, 2, 'ENC:VtTwXJdL55kCp1Xk:a5tahPAmDaFIFRmuQcBzxXo+', '2025-12-19 20:21:01', NULL, 0, NULL, 0),
+(159, 1, 2, 'ENC:QbDiafJsjg378jWt:f/z77//Bz0BUeMei7WWmasLl', '2025-12-19 20:47:02', NULL, 0, NULL, 0),
+(160, 3, 2, 'ENC:scUbUO0+dGoKFLkB:twoLbxnGh9TOuU9GQdka4Beu', '2025-12-19 20:47:19', NULL, 0, NULL, 0),
+(161, 1, 2, 'ENC:QkffHTDqDwzr29gB:+paUfBCR4NqOC+GKflXjKWdu', '2025-12-19 21:01:16', NULL, 0, NULL, 0),
+(162, 3, 2, 'ENC:upLfiEViyum2VfRj:NOCYUwj19qke+vE5VTfpXzY5', '2025-12-19 21:01:24', NULL, 0, NULL, 0),
+(163, 1, 2, 'ENC:vZl6pIwHVxLrY74M:50mR/rSf9xDu7hxOow6JmsoJ', '2025-12-19 21:02:20', NULL, 0, NULL, 0),
+(164, 1, 2, 'ENC:PJtS0Kgotachxmdg:LYh3p6x6mU9G4duXZJVfSuB1', '2025-12-19 21:02:46', NULL, 0, NULL, 0),
+(165, 4, 2, 'ENC:oiBLrzjPYpLhgUwk:Z60iUNVbRdlhusnh2HXLLAWUzMsXBAcWq/kk', '2025-12-19 21:06:30', NULL, 0, NULL, 0),
+(166, 2, 4, 'ENC:3eL6ApMogcRvIa7y:QiHTa1ToYbl4bPFod13naniUXyOaE7Qftj1p', '2025-12-19 21:06:43', NULL, 0, NULL, 0),
+(167, 4, 2, 'ENC:jVJ/1wGgSdkfDcj8:s9Td62+bjc2y3X0MI07lVO0zfKE=', '2025-12-19 21:06:52', NULL, 0, NULL, 0),
+(168, 2, 4, 'ENC:vwYoFNdXpgFptTv2:cn9/iy99eV/7/ZPmLMo2Q3HHa10=', '2025-12-19 21:06:57', NULL, 0, NULL, 0),
+(169, 4, 2, 'ENC:HJYmEtv/8177aJr7:Rd+KRf4vClFE63PJMC0JnJZ9JKETerabLuCwPBGx/R6gw+i0tWr6Oe+pZ1bPMNJfnJJtgnubgdSsR0i4', '2025-12-19 21:07:06', 21, 0, NULL, 1),
+(170, 4, 2, 'ENC:FE18m5lMVTlTOQHC:5A8ssR54vnBcyuvdOtTMDyqJBw==', '2025-12-19 21:07:34', NULL, 0, NULL, 0),
+(171, 4, 3, 'ENC:FE18m5lMVTlTOQHC:5A8ssR54vnBcyuvdOtTMDyqJBw==', '2025-12-19 21:07:44', NULL, 0, NULL, 0),
+(172, 2, 1, 'ENC:CdYsudiFMzxmiaoX:vTZBOxHxpCLGXBUV1USsGKzj', '2025-12-20 12:15:53', NULL, 0, NULL, 0),
+(173, 1, 2, 'ENC:oA/49iq6S393qCzt:TW6FuNuyTCghZ9xXvvjnz/4E4b0=', '2025-12-20 12:16:20', NULL, 0, NULL, 0),
+(174, 2, 1, 'ENC:74VapZPQC2OZVaZL:XWNunHQGyY+RTwa5edJP+R+/', '2025-12-20 12:22:52', NULL, 0, NULL, 0),
+(175, 1, 2, 'ENC:kqKTPvK/HxIQmG8X:iIIrofJjhjP/cvE//sDyGvwz', '2025-12-20 12:26:43', NULL, 0, NULL, 0),
+(176, 2, 1, 'ENC:geKDYB2nvbp6+t7J:bYIjtfzdWFoCxyQwi5En8tcIZec=', '2025-12-20 12:26:45', NULL, 0, NULL, 0),
+(177, 2, 1, 'ENC:jzhlhyA+x3qagWQy:VeET9FDSQKBeiXc9GlS5lWkJ', '2025-12-20 12:26:55', NULL, 0, NULL, 0),
+(178, 1, 2, 'ENC:vUgC3wuMCTO1CE+8:5fyaRM0mxB5dXl6qY0jR/JYq4wY=', '2025-12-20 12:26:57', NULL, 0, NULL, 0),
+(179, 2, 1, 'ENC:tD6aFhryaDMwkLEx:VSM/CH4pepqUgn/3n358qMcq', '2025-12-20 12:32:22', NULL, 0, NULL, 0),
+(180, 2, 1, 'ENC:q8VqPKFzvzNRhNy5:a5NMigPoZ3eNcFFCtipPh2Rt', '2025-12-20 12:37:48', NULL, 0, NULL, 0),
+(181, 2, 1, 'ENC:vku7aQoc/z9khAXF:AnWAMEtBRC2xQRu1++LGwtJB', '2025-12-20 12:42:52', NULL, 0, NULL, 0),
+(182, 2, 1, 'ENC:1Ab29q23dEhmM0zf:vwTsM0vXRxk4NtUH6qClJRgh', '2025-12-20 12:46:40', NULL, 0, NULL, 0),
+(183, 2, 1, 'ENC:CdzUqE5SFASUPbdC:7FAXk06kxPW1kCWUn/4DE5sL', '2025-12-20 12:52:44', NULL, 0, NULL, 0),
+(184, 2, 1, 'ENC:RclxL0kBfRZd26Gj:B8C6UmOzZD2z1MU9rX1hEw4Z', '2025-12-20 12:53:49', NULL, 0, NULL, 0),
+(185, 2, 1, 'ENC:LMx1CAiR/CUuy8lx:7QynS3Loh4iioyga1XYJdj9G', '2025-12-20 13:05:01', NULL, 0, NULL, 0),
+(186, 2, 1, 'ENC:dNXP5IIr/SGQ6VSi:0yhR4TUsdkU3+gRWTO7GGLKH', '2025-12-20 13:05:50', NULL, 0, NULL, 0),
+(187, 2, 1, 'ENC:2SNQRKzGEp8wRb9R:U5IQ1mGHz/U5bRv1fe1Fz1Xe', '2025-12-20 13:09:33', NULL, 0, NULL, 0),
+(188, 2, 1, 'ENC:iRsUziQNFiSPrvTq:5PZEpROQ9F78iSu9ELjIljqL', '2025-12-20 13:13:46', NULL, 0, NULL, 0),
+(189, 2, 1, 'ENC:752PWtODRuiUvCVR:bgU5quFmyPor3w95hOAMGCrG', '2025-12-20 13:21:02', NULL, 0, NULL, 0),
+(190, 2, 1, 'ENC:e6i3GLzq6K6hMweu:jOwhKQeneTo9zYZEaHV18J7I', '2025-12-20 13:36:03', NULL, 0, NULL, 0),
+(191, 2, 1, 'ENC:MEhulVw97XUfyCR7:D75J+SaLcrqNt+lW5MXaqbGkPg==', '2025-12-20 13:36:47', NULL, 0, NULL, 0),
+(192, 1, 2, 'ENC:tEMMiimC9AH5WIpc:9kLmxL+xLWKLIx6lU3El6zxNT88=', '2025-12-20 13:36:50', NULL, 0, NULL, 0),
+(193, 2, 1, 'ENC:5ja+Q0FZrsOVacYR:X7CabEqhu2JBGZ78cO+y9g8Ku6U=', '2025-12-20 13:36:52', NULL, 0, NULL, 0),
+(194, 2, 1, 'ENC:uXf2NkWtPj8RBgqv:MTR1cqTLAxeY7Gj5e7A0szYH', '2025-12-20 13:43:06', NULL, 0, NULL, 0),
+(195, 2, 1, 'ENC:h1qxmu4ci1GfzmJ/:ubHCJRr3dWjgxIejkLWjVK2s', '2025-12-20 13:50:43', NULL, 0, NULL, 0),
+(196, 2, 1, 'ENC:Wb/QOgWsgceKZLzF:1BLSwMgz/UV+AnHmVM5t4KjG', '2025-12-20 13:55:15', NULL, 0, NULL, 0),
+(197, 3, 4, 'ENC:L8m6jtA2eXO2pqF0:bhN/4lLV3oXZCw6rZ7n71oRI', '2025-12-20 14:12:03', NULL, 0, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -223,10 +258,16 @@ INSERT INTO `files` (`file_id`, `file_name`, `file_path`, `file_size`, `file_typ
 (9, '963555-73a07361.jpg', 'uploads/1765834601078_963555-73a07361.jpg', 157596, 'image/jpeg', 2, NULL, 'dm', '2025-12-15 21:36:41'),
 (10, 'Ghe-ngoi-xe-limousine-19-cho-boc-bang-da.jpg', 'uploads/1765835488181_Ghe-ngoi-xe-limousine-19-cho-boc-bang-da.jpg', 155349, 'image/jpeg', 2, NULL, 'dm', '2025-12-15 21:51:28'),
 (11, 'dcar-limousine-19-cho-7.jpg', 'uploads/1766091288300_dcar-limousine-19-cho-7.jpg', 52497, 'image/jpeg', 1, NULL, 'dm', '2025-12-18 20:54:48'),
-(12, 'Screenshot (7).png', 'uploads/1766102083411_Screenshot (7).png', 2324439, 'image/png', 1, NULL, 'dm', '2025-12-18 23:54:43'),
-(13, 'Screenshot (7).png', 'uploads/1766102116274_Screenshot (7).png', 2324439, 'image/png', 1, NULL, 'dm', '2025-12-18 23:55:16'),
-(14, 'Screenshot (4).png', 'uploads/1766102142404_Screenshot (4).png', 3440204, 'image/png', 1, NULL, 'dm', '2025-12-18 23:55:42'),
-(15, 'Screenshot (5).png', 'uploads/1766102244354_Screenshot (5).png', 2590577, 'image/png', 1, NULL, 'dm', '2025-12-18 23:57:24');
+(12, 'dcar-limousine-19-cho-7.jpg', 'uploads/1766147131348_dcar-limousine-19-cho-7.jpg', 52497, 'image/jpeg', 2, NULL, 'dm', '2025-12-19 12:25:31'),
+(13, 'Ghe-ngoi-xe-limousine-19-cho-boc-bang-da.jpg', 'uploads/1766147323190_Ghe-ngoi-xe-limousine-19-cho-boc-bang-da.jpg', 155349, 'image/jpeg', 1, NULL, 'dm', '2025-12-19 12:28:43'),
+(14, 'Screenshot 2025-11-14 205124.png', 'uploads/1766147346053_Screenshot 2025-11-14 205124.png', 171147, 'image/png', 1, NULL, 'dm', '2025-12-19 12:29:06'),
+(15, 'Plant App Chat.txt', 'uploads/1766148266459_Plant App Chat.txt', 271, 'text/plain', 1, NULL, 'dm', '2025-12-19 12:44:26'),
+(16, '963555-73a07361.jpg', 'uploads/1766148720766_963555-73a07361.jpg', 157596, 'image/jpeg', 1, NULL, 'dm', '2025-12-19 12:52:00'),
+(17, 'Screenshot 2025-09-17 195735.png', 'uploads/1766149395776_Screenshot 2025-09-17 195735.png', 221830, 'image/png', 1, NULL, 'dm', '2025-12-19 13:03:15'),
+(18, 'kich-thuoc-xe-45-cho-4.jpg', 'uploads/1766149460913_kich-thuoc-xe-45-cho-4.jpg', 50901, 'image/jpeg', 1, NULL, 'dm', '2025-12-19 13:04:20'),
+(19, 'Screenshot 2025-09-18 003156.png', 'uploads/1766150058037_Screenshot 2025-09-18 003156.png', 234742, 'image/png', 1, NULL, 'dm', '2025-12-19 13:14:18'),
+(20, 'Screenshot 2025-09-18 023339.png', 'uploads/1766150091963_Screenshot 2025-09-18 023339.png', 213270, 'image/png', 1, NULL, 'dm', '2025-12-19 13:14:51'),
+(21, 'dcar-limousine-19-cho-7.jpg', 'uploads/1766153226839_dcar-limousine-19-cho-7.jpg', 52497, 'image/jpeg', 4, NULL, 'dm', '2025-12-19 14:07:06');
 
 -- --------------------------------------------------------
 
@@ -248,7 +289,10 @@ CREATE TABLE `groups` (
 --
 
 INSERT INTO `groups` (`group_id`, `group_name`, `group_description`, `created_by_user_id`, `created_at`, `updated_at`) VALUES
-(1, 'LTM', NULL, 1, '2025-12-18 20:50:00', '2025-12-18 20:50:00');
+(9, 'LTM', NULL, 1, '2025-12-19 16:30:18', '2025-12-19 16:30:18'),
+(10, 'Alpha', NULL, 1, '2025-12-19 16:30:56', '2025-12-19 16:30:56'),
+(11, 'Gamming', NULL, 1, '2025-12-19 16:31:59', '2025-12-19 16:31:59'),
+(12, 'Bunny', NULL, 1, '2025-12-19 16:33:21', '2025-12-19 16:33:21');
 
 -- --------------------------------------------------------
 
@@ -269,9 +313,18 @@ CREATE TABLE `group_members` (
 --
 
 INSERT INTO `group_members` (`member_id`, `group_id`, `user_id`, `role`, `joined_at`) VALUES
-(1, 1, 1, 'admin', '2025-12-18 20:50:00'),
-(2, 1, 2, 'member', '2025-12-18 20:50:00'),
-(4, 1, 3, 'member', '2025-12-18 20:50:52');
+(26, 9, 1, 'admin', '2025-12-19 16:30:18'),
+(27, 9, 2, 'member', '2025-12-19 16:30:18'),
+(28, 9, 3, 'member', '2025-12-19 16:30:18'),
+(29, 10, 1, 'admin', '2025-12-19 16:30:56'),
+(30, 10, 2, 'member', '2025-12-19 16:30:56'),
+(31, 10, 3, 'member', '2025-12-19 16:30:56'),
+(32, 11, 1, 'admin', '2025-12-19 16:31:59'),
+(33, 11, 2, 'member', '2025-12-19 16:31:59'),
+(34, 11, 3, 'member', '2025-12-19 16:31:59'),
+(35, 12, 1, 'admin', '2025-12-19 16:33:21'),
+(36, 12, 2, 'member', '2025-12-19 16:33:21'),
+(37, 12, 3, 'member', '2025-12-19 16:33:21');
 
 -- --------------------------------------------------------
 
@@ -294,24 +347,18 @@ CREATE TABLE `group_messages` (
 --
 
 INSERT INTO `group_messages` (`message_id`, `group_id`, `from_user_id`, `content`, `created_at`, `file_id`, `is_deleted`) VALUES
-(1, 1, 1, 'chào các bạn', '2025-12-18 20:50:16', NULL, 0),
-(2, 1, 1, 'chào nhá', '2025-12-18 20:51:16', NULL, 0),
-(3, 1, 3, 'chào', '2025-12-18 20:52:10', NULL, 0),
-(4, 1, 2, 'chào', '2025-12-18 20:52:14', NULL, 0),
-(5, 1, 1, '😎', '2025-12-18 20:54:34', NULL, 0),
-(6, 1, 1, 'Đã gửi file: dcar-limousine-19-cho-7.jpg', '2025-12-18 20:54:48', 11, 1),
-(7, 1, 1, 'ủa', '2025-12-18 21:02:41', NULL, 1),
-(8, 1, 2, 'ủa', '2025-12-18 21:07:19', NULL, 1),
-(9, 1, 1, 'hehe', '2025-12-18 21:13:29', NULL, 1),
-(10, 1, 1, 'hehe', '2025-12-18 21:14:04', NULL, 1),
-(11, 1, 1, 'ê', '2025-12-18 21:47:11', NULL, 0),
-(12, 1, 3, 'ê', '2025-12-18 21:47:27', NULL, 0),
-(13, 1, 3, 'fe', '2025-12-18 21:47:42', NULL, 0),
-(14, 1, 1, 'ê', '2025-12-18 21:47:45', NULL, 0),
-(15, 1, 3, 'ENC:Pec053QbBj98KXHB:80lC0QHVvrgiJYA3kAVptFpGR6izXx0/', '2025-12-18 23:20:47', NULL, 0),
-(16, 1, 1, 'ENC:O0EtobT73LKbOnLV:BWvv4kC7rvSA4NTiln9qCWc=', '2025-12-18 23:34:04', NULL, 0),
-(17, 1, 1, 'ENC:Q+jc3xKUSPtS8pcK:28diZdcmLelQ2PcY97oo9utTseaxqA==', '2025-12-18 23:34:08', NULL, 0),
-(18, 1, 2, 'ENC:fCvUcNmmmuajHzlF:umodMdlrIFFw4U8pz/jH6tdbVQ==', '2025-12-18 23:34:21', NULL, 0);
+(23, 9, 1, 'ENC:9AsF1KDegovL9k5U:+OXoaYWB7kE6e+oLfgO4yqJ1', '2025-12-19 16:30:25', NULL, 0),
+(24, 9, 2, 'ENC:Lm1tYtmy3nUvvvB8:SshxNpAencEaGHwXvwLTKFDyL+Y=', '2025-12-19 16:30:31', NULL, 0),
+(25, 9, 3, 'ENC:WxyosZ/KhDX5mge8:UwGyvPhepZ3MXWyTt8/WDzA1vVQ=', '2025-12-19 16:30:33', NULL, 0),
+(26, 10, 1, 'ENC:a4Gs+8Nq5mJEMvI4:XttEMecXou+9iXrBHek1YDpv', '2025-12-19 16:31:03', NULL, 0),
+(27, 10, 2, 'ENC:71uqbX3EUTOLtGl5:EfkYwj8TbGqQa7x5M1ZOxQwWIsk=', '2025-12-19 16:31:12', NULL, 0),
+(28, 10, 3, 'ENC:gDG9kxjpT3nqVWsA:JNLJI3DeVMxJnPIKGGXGlAc=', '2025-12-19 16:31:16', NULL, 0),
+(29, 11, 1, 'ENC:2cvgHK5BYA/dRadp:I/J+PnlqhwlffZarHl6eUePM', '2025-12-19 16:32:03', NULL, 0),
+(30, 11, 2, 'ENC:khs2bMX2VlVQBq97:1yvEzKezrhG/7nxXKVRDM4s5exTbBQ==', '2025-12-19 16:32:09', NULL, 0),
+(31, 11, 3, 'ENC:+sOSs4EWxPtCJrGG:HbMIfwD3Ck7Rr7APOWUkUtvyX2FbRPbSSRoT', '2025-12-19 16:32:26', NULL, 0),
+(32, 12, 1, 'ENC:XNMHFjhHtJLY963y:nnu+xlJreHpC98wU9czcATjIlQ==', '2025-12-19 16:33:28', NULL, 0),
+(33, 12, 2, 'ENC:KPShSPc1dCfhPRo+:BECNfFrNZjyLpN8NgO7ZX7/PuoJJrpGf', '2025-12-19 16:33:36', NULL, 0),
+(34, 12, 3, 'ENC:GVfIeuKaMAtwLE82:4nCrq5HF+X9fX6N1anrzpQ3oYA==', '2025-12-19 16:33:43', NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -348,7 +395,9 @@ CREATE TABLE `users` (
 INSERT INTO `users` (`user_id`, `username`, `password_hash`, `created_at`) VALUES
 (1, 'nhan', '123', '2025-12-15 19:58:10'),
 (2, 'quang', '123', '2025-12-15 19:58:55'),
-(3, 'long', '123', '2025-12-15 20:52:03');
+(3, 'long', '123', '2025-12-15 20:52:03'),
+(4, 'nhan2', '123', '2025-12-19 21:05:00'),
+(5, 'nhan3', '123', '2025-12-20 00:07:56');
 
 -- --------------------------------------------------------
 
@@ -463,31 +512,31 @@ ALTER TABLE `blocked_users`
 -- AUTO_INCREMENT cho bảng `dm_messages`
 --
 ALTER TABLE `dm_messages`
-  MODIFY `msg_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=163;
+  MODIFY `msg_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=198;
 
 --
 -- AUTO_INCREMENT cho bảng `files`
 --
 ALTER TABLE `files`
-  MODIFY `file_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `file_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=22;
 
 --
 -- AUTO_INCREMENT cho bảng `groups`
 --
 ALTER TABLE `groups`
-  MODIFY `group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT cho bảng `group_members`
 --
 ALTER TABLE `group_members`
-  MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `member_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT cho bảng `group_messages`
 --
 ALTER TABLE `group_messages`
-  MODIFY `message_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `message_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT cho bảng `message_reactions`
@@ -499,7 +548,7 @@ ALTER TABLE `message_reactions`
 -- AUTO_INCREMENT cho bảng `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT cho bảng `user_settings`
@@ -550,6 +599,12 @@ ALTER TABLE `group_members`
 ALTER TABLE `group_messages`
   ADD CONSTRAINT `group_messages_ibfk_1` FOREIGN KEY (`group_id`) REFERENCES `groups` (`group_id`) ON DELETE CASCADE,
   ADD CONSTRAINT `group_messages_ibfk_2` FOREIGN KEY (`from_user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
+
+--
+-- Các ràng buộc cho bảng `message_reactions`
+--
+ALTER TABLE `message_reactions`
+  ADD CONSTRAINT `fk_reaction_user` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
 
 --
 -- Các ràng buộc cho bảng `user_settings`

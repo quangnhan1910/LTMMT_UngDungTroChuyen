@@ -58,10 +58,14 @@ public class ChatClient {
     
     // Helper: encrypt content nếu bật encryption
     public String encryptContentIfNeeded(String content) {
+        System.out.println("====CLIENT LOG==== encryptContentIfNeeded: content='" + content + "', length=" + (content != null ? content.length() : 0) + ", encryptEnabled=" + encryptEnabled);
         if (!encryptEnabled || content == null) return content;
         try {
-            return CryptoUtil.encrypt(content, chatKey);
+            String encrypted = CryptoUtil.encrypt(content, chatKey);
+            System.out.println("====CLIENT LOG==== encryptContentIfNeeded: encrypted length=" + (encrypted != null ? encrypted.length() : 0));
+            return encrypted;
         } catch (Exception e) {
+            System.out.println("====CLIENT LOG==== encryptContentIfNeeded: EXCEPTION - " + e.getClass().getSimpleName() + ": " + e.getMessage());
             e.printStackTrace();
             // Nếu lỗi encrypt, trả về null để caller biết và không gửi
             return null;
@@ -72,10 +76,14 @@ public class ChatClient {
     public String decryptContentIfNeeded(String content) {
         if (content == null) return null;
         try {
-            return CryptoUtil.decryptIfNeeded(content, chatKey);
+            String decrypted = CryptoUtil.decryptIfNeeded(content, chatKey);
+            System.out.println("====CLIENT LOG==== decryptContentIfNeeded: SUCCESS, decrypted length=" + (decrypted != null ? decrypted.length() : 0) + ", content='" + (decrypted != null && decrypted.length() > 50 ? decrypted.substring(0, 50) + "..." : decrypted) + "'");
+            return decrypted;
         } catch (Exception e) {
+            System.out.println("====CLIENT LOG==== decryptContentIfNeeded: EXCEPTION - " + e.getClass().getSimpleName() + ": " + e.getMessage());
             e.printStackTrace();
             // Nếu lỗi decrypt, trả về nguyên bản (có thể là plaintext hoặc corrupt)
+            System.out.println("====CLIENT LOG==== decryptContentIfNeeded: Returning original content due to exception");
             return content;
         }
     }
@@ -114,10 +122,12 @@ public class ChatClient {
     }
 
     public void setCurrentUsername(String username) {
+        System.out.println("====CLIENT LOG==== ChatClient.setCurrentUsername: setting to '" + username + "' (old value was '" + this.currentUsername + "')");
         this.currentUsername = username;
     }
 
     public String getCurrentUsername() {
+        System.out.println("====CLIENT LOG==== ChatClient.getCurrentUsername: returning '" + this.currentUsername + "'");
         return currentUsername;
     }
 }
